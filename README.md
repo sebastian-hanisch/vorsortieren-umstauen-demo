@@ -6,16 +6,16 @@ Elftes Stück der Konzepte-Reihe **„Umstauen: Untergrenze und Suche“** für 
 
 ## Warum dieses Problem
 
-Vorsortieren klingt nach einer sicheren Sache: einmal sortieren, danach nie wieder umlagern. Zwei Messungen bremsen das. **Erstens** geht es nicht immer: Mit **weniger freien Plätzen als eine Stapelhöhe** ist ein großer Teil der Buchten **unlösbar** (3 × 3 mit 2 freien Plätzen: 23 von 60 Buchten lösbar, mit 1 freien Platz 3 von 60); ab einer Stapelhöhe freier Plätze waren in den drei vollständig durchgerechneten Zellen alle Buchten lösbar (in den größeren Zellen mit IDA\* sind bei genug Platz einzelne Buchten ungelöst, sie sind nur am Limit). **Zweitens** ist es **teurer** als Umlagern beim Abruf: Das Optimum des Pre-Marshalling ist 1,2- bis 1,7-fach so groß wie das des Relocation und nur in 0 bis 2 von 60 Buchten kleiner. Vorsortieren spart keine Hübe, es **verschiebt** sie vom Abruf in die Zeit davor (wenn es diese Ruhezeit gibt; im Modell nicht gemessen). Und die einfache Untergrenze (Zahl der Blocker) ist hier **schwach**: Bei wenigen freien Plätzen liegt das Optimum beim Zwei- bis Dreifachen (3 × 3 und 4 × 3 mit 2 frei: 2,5; 3 × 4 mit 3 frei: 3,2).
+Vorsortieren klingt nach einer sicheren Sache: einmal sortieren, danach nie wieder umlagern. Zwei Messungen bremsen das. **Erstens** geht es nicht immer: Mit **weniger freien Plätzen als eine Stapelhöhe** ist ein großer Teil der Buchten **unlösbar** (3 × 3 mit 2 freien Plätzen: 23 von 60 Buchten lösbar, mit 1 freien Platz 3 von 60); ab einer Stapelhöhe freier Plätze waren in den drei vollständig durchgerechneten Zellen alle Buchten lösbar (in den größeren Zellen mit IDA\* bleiben auch bei so vielen freien Plätzen Buchten offen, in der Zelle 5 × 4 mit 4 frei 26 von 40; sie sind nur am Limit, nicht bewiesen unlösbar). **Zweitens** ist es **teurer** als Umlagern beim Abruf: Das Optimum des Pre-Marshalling ist 1,2- bis 1,7-fach so groß wie das des Relocation und nur in 0 bis 2 von 60 Buchten kleiner. Vorsortieren spart keine Hübe, es **verschiebt** sie vom Abruf in die Zeit davor (wenn es diese Ruhezeit gibt; im Modell nicht gemessen). Und die einfache Untergrenze (Zahl der Blocker) ist hier **schwach**: Bei wenigen freien Plätzen liegt das Optimum beim 2,5- bis 3,2-Fachen (3 × 3 und 4 × 3 mit 2 frei: 2,5; 3 × 4 mit 3 frei: 3,2).
 
 ## Modell
 
-**Eigene Umsetzung** an Zufallsbuchten; Pre-Marshalling nach Bortfeldt und Forster, Tierney u. a. (Stand der Technik aus dem Gedächtnis, **nicht gelesen**); Branch and Price für das Pre-Marshalling bei van Brink und van der Zwaan wurde in Stück 8 gelesen, hier nur als Verweis.
+**Eigene Umsetzung** an Zufallsbuchten. Die Annahmen (ein Kran, jeder Hub zählt gleich, egal wie weit) sind die bei Bortfeldt und Forster, wie van Brink und van der Zwaan sie übernehmen (arXiv 1406.7107, dort ein Branch-and-Price-Verfahren für das Pre-Marshalling; hier nur als Verweis).
 
 - **Bucht:** *S* Stapel der Höchsthöhe *H*, *N* = *S* · *H* − *F* Container mit den Nummern 1 bis *N* (kleiner = früher abzurufen), jeder auf einen zufälligen Stapel mit Platz; *F* freie Plätze.
 - **Ziel:** jeder Stapel **sortiert**: von unten nach oben fallende Nummern, also kein **Blocker** (Container über einem früher abzurufenden).
 - **Hub:** der oberste Container eines Stapels auf einen anderen Stapel mit freiem Platz; Kosten 1.
-- **Untergrenze:** Zahl der Blocker (jeder muss mindestens einmal bewegt werden).
+- **Untergrenze:** Zahl der Blocker, also der Container, unter denen im selben Stapel eine kleinere Nummer liegt (jeder muss mindestens einmal bewegt werden). Die Zählung falsch liegender Container in der Literatur ist schärfer (siehe Ehrliche Grenzen).
 - **Exakt:** Breitensuche über kanonische Zustände (Stapel sortiert). Das erste sortierte Ziel ist optimal; erschöpft die Suche den Zustandsraum ohne Ziel, ist die Bucht **bewiesen unlösbar**. Größere Zellen: IDA\* mit der Untergrenze und einer Transposition Table (findet das Optimum, wenn es lösbar ist).
 - **Vergleich:** Optimum des Relocation beim Abruf derselben Bucht (restricted, Stück 5 bis 9).
 
@@ -92,9 +92,9 @@ Die Lösbarkeit **springt**: unterhalb von *F* = *H* (3 × 3: 3, 4 × 3: 3, 3 ×
 |---|---|
 | **Geht das Sortieren immer?** | Nein. Mit weniger freien Plätzen als eine Stapelhöhe sind die meisten Buchten unlösbar (bewiesen: der erreichbare Zustandsraum enthält keine sortierte Bucht), ab einer Stapelhöhe waren alle 180 Buchten der drei durchgerechneten Zellen lösbar. |
 | **Das kleinste Beispiel?** | Die Hand-Bucht (1, 4, 7), (5, 2, 6), (3, 8) mit Höchsthöhe 3 und **einem** freien Platz: nur sechs erreichbare Zustände, in allen sechs bleiben vier Blocker. Die Untergrenze hätte „4“ gesagt, ohne zu merken, dass es nicht geht. |
-| **Wie schwach ist die Untergrenze?** | Bei wenigen freien Plätzen das Zwei- bis Dreifache vom Optimum (4 × 3 mit 2 freien Plätzen: 5,63 gegen 2,26; 3 × 4 mit 3 frei: 8 gegen 2,50), bei vielen freien Plätzen nahe (4 × 3 mit 6 frei: 1,40 gegen 1,10). Bei *F* = *H* trifft sie nur in 10 von 60 (4 × 3) und 4 von 60 (3 × 4) Buchten. |
+| **Wie schwach ist die Untergrenze?** | Bei wenigen freien Plätzen liegt das Optimum beim 2,5- bis 3,2-Fachen der Untergrenze (4 × 3 mit 2 freien Plätzen: 5,63 gegen 2,26; 3 × 4 mit 3 frei: 8 gegen 2,50), bei vielen freien Plätzen nahe (4 × 3 mit 6 frei: 1,40 gegen 1,10). Bei *F* = *H* trifft sie nur in 10 von 60 (4 × 3) und 4 von 60 (3 × 4) Buchten. |
 | **Spart Vorsortieren Hübe?** | Nein: im Mittel 1,2- bis 1,7-fach so viele wie das Umlagern beim Abruf; billiger nur in 0 bis 2 von 60 Buchten. Es verschiebt die Hübe vom Abruf in die Zeit davor (wenn es diese Ruhezeit gibt; im Modell nicht gemessen), was die Hubzahl nicht abbildet. |
-| **Und größere Zellen?** | Bis 6 × 3 und 5 × 4 mit IDA\* gerechnet: Optimum / Untergrenze liegt zwischen 1,4 (5 × 3 mit 4 und 5 frei) und 2,4 (3 × 5 mit 5 frei); die Zellen mit der engsten Platzlage (5 × 4, 6 × 3 mit 3 frei) lösen nur 14 bis 34 von 40 in der Knotengrenze. Die Verhältnisse sind nur über die gelösten Buchten gemittelt; ungelöste sind eher schwerer. |
+| **Und größere Zellen?** | Bis 6 × 3 und 5 × 4 mit IDA\* gerechnet: Optimum / Untergrenze liegt zwischen 1,4 (5 × 3 mit 4 und 5 frei) und 2,4 (3 × 5 mit 5 frei); die Zellen mit der engsten Platzlage (5 × 4, 6 × 3 mit 3 frei) lösen nur 14 bis 34 von 40 in der Knotengrenze. Die Verhältnisse sind nur über die gelösten Buchten gemittelt; die ungelösten fehlen darin. |
 
 **Presets** (Eigenschaften in `tests/test_presets.py`): „Genug Platz“ (4 × 3, 3 frei, Bucht 0: Optimum 7, Untergrenze 4, Umlagern 4), „Ein freier Platz“ (4 × 3, Bucht 0: unlösbar, 24 Zustände), „Zwei frei: lösbar“ (4 × 3, Bucht 2: 6 Hübe gegen Untergrenze 2), „Zwei frei: unlösbar“ (4 × 3, Bucht 0: 7 200 Zustände, keiner sortiert), „Viel Platz“ (4 × 3, 6 frei, Bucht 1: 3 Hübe), „Vorsortieren lohnt nicht“ (3 × 4, 4 frei, Bucht 4: 8 gegen 4).
 
@@ -103,11 +103,16 @@ Die Lösbarkeit **springt**: unterhalb von *F* = *H* (3 × 3: 3, 4 × 3: 3, 3 ×
 ## Ehrliche Grenzen
 
 - **Messung, kein Satz.** „Ab einer Stapelhöhe freier Plätze lösbar“ ist an drei Zellen gemessen (je 60 Buchten); größere Zellen nur mit IDA\*, ungelöste Buchten dort sind am Limit, nicht bewiesen unlösbar.
-- **Zufallsbuchten** (jeder Container auf einen zufälligen Stapel mit Platz, ungleich hohe Stapel); echte Buchten sind oft teilweise sortiert.
-- **Eine Prioritätsordnung ohne Gruppen:** alle Nummern verschieden; mit Gruppen gleicher Priorität (üblich in der Literatur) dürfte das Sortieren leichter sein (nicht gemessen).
+- **Zufallsbuchten** (jeder Container auf einen zufälligen Stapel mit Platz, ungleich hohe Stapel); echte Buchten müssen nicht zufällig gefüllt sein (nicht gemessen).
+- **Eine Prioritätsordnung ohne Gruppen:** alle Nummern verschieden; van Brink und van der Zwaan lassen gleiche Prioritäten zu. Fasst man aufeinanderfolgende Nummern zu Gruppen zusammen, bleibt jede sortierende Hubfolge sortierend, das Optimum wird also nicht größer (um wie viel kleiner, ist nicht gemessen).
 - **Nur die Hubzahl:** Kranzeit, Fahrwege und Zeitfenster zählen nicht (Brücke zur Linie „Zielfunktion“).
 - **Relocation restricted** im Vergleich; im unrestricted Relocation wäre das Umlagern nicht teurer.
-- **Stärkere Untergrenzen** (Bortfeldt und Forster, Tierney u. a.) nicht gebaut.
+- **Stärkere Untergrenzen** nicht gebaut. Schon die Schranke von van Brink und van der Zwaan ist schärfer: Sie zählt als falsch liegend auch Container, die über einem falsch liegenden liegen (Stapel (5, 7, 3) von unten: zwei statt eines), und addiert die kleinste solche Anzahl eines Stapels. Weitere schärfere Schranken (Bortfeldt und Forster; Tanaka und Tierney; Tanaka u. a.) nennen Hottung, Tanaka und Tierney. „Wie schwach“ gilt also für die hier gebaute Zählung.
+
+## Quellen
+
+- M. van Brink, R. van der Zwaan, *A branch and price procedure for the container premarshalling problem*, arXiv 1406.7107 (Modell, Zählung falsch liegender Container, Untergrenze).
+- A. Hottung, S. Tanaka, K. Tierney, *Deep Learning Assisted Heuristic Tree Search for the Container Pre-marshalling Problem*, arXiv 1709.09972 (Stand der Verfahren und Untergrenzen).
 
 ## Verifikation
 
@@ -162,7 +167,7 @@ pip install -r requirements-dev.txt
 pytest tests/ -v
 ```
 
-99 Tests, rund zweieinhalb Minuten (auf diesem Rechner gemessen, je nach Last).
+100 Tests, rund eine Minute (auf diesem Rechner gemessen, je nach Last).
 
 Gebaut mit Streamlit und Plotly.
 

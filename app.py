@@ -225,11 +225,11 @@ st.markdown(
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
 | **Messung, kein Satz** | „Ab einer Stapelhöhe freier Plätze lösbar“ ist an drei Zellen gemessen (je 60 Buchten, 180 Buchten mit genug Platz alle lösbar); kein Beweis. Größere Zellen nur mit IDA\\*: ungelöste Buchten sind dort am Limit, nicht bewiesen unlösbar. | – |
-| **Zufallsbuchten** | Jeder Container landet auf einem zufälligen Stapel mit Platz; die Stapel sind ungleich hoch (andere Familie als die vollen Buchten der Stücke davor). Echte Buchten sind oft schon teilweise sortiert. | – |
-| **Eine einzige Prioritätsordnung** | Alle Container haben verschiedene Nummern; mit Gruppen gleicher Priorität (üblich in der Literatur) dürfte das Sortieren leichter sein (nicht gemessen). | – |
+| **Zufallsbuchten** | Jeder Container landet auf einem zufälligen Stapel mit Platz; die Stapel sind ungleich hoch (andere Familie als die vollen Buchten der Stücke davor). Echte Buchten müssen nicht zufällig gefüllt sein (nicht gemessen). | – |
+| **Eine einzige Prioritätsordnung** | Alle Container haben verschiedene Nummern. Fasst man aufeinanderfolgende Nummern zu Gruppen gleicher Priorität zusammen (bei van Brink und van der Zwaan zugelassen), wird das Optimum nicht größer (um wie viel kleiner, ist nicht gemessen). | – |
 | **Nur die Hubzahl** | Kranzeit, Fahrwege und Zeitfenster zählen nicht; Vorsortieren kann Arbeit vom Abruf in die Zeit davor verschieben (im Modell nicht gemessen), was die Hubzahl nicht abbildet. | Zielfunktionsdesign (Linie „Zielfunktion“) |
 | **Relocation restricted** | Der Vergleich nutzt das restricted Relocation (nur Container über dem Ziel); im unrestricted Relocation wäre das Umlagern nicht teurer. | Stück 3 |
-| **Stärkere Untergrenzen nicht gebaut** | Die Untergrenze hier zählt nur Blocker; für das Pre-Marshalling gibt es stärkere (Bortfeldt und Forster, Tierney u. a.), aus dem Gedächtnis zitiert und nicht gelesen. | – |
+| **Stärkere Untergrenzen nicht gebaut** | Die Untergrenze hier zählt nur Container, unter denen eine kleinere Nummer liegt. Die Schranke von van Brink und van der Zwaan ist schärfer: Sie zählt auch Container über einem falsch liegenden mit (Stapel (5, 7, 3) von unten: zwei statt eines) und addiert die kleinste solche Anzahl eines Stapels. Weitere schärfere Schranken (unter anderem Bortfeldt und Forster) nennen Hottung, Tanaka und Tierney. | – |
 """
 )
 
@@ -269,7 +269,7 @@ with st.expander("📐 Mathematische Formulierung"):
 
 **Relocation beim Abruf.** Zum Vergleich das Optimum des restricted Relocation derselben Bucht (Stück 5 bis 9): bei jedem Abruf werden nur die Container über dem Ziel bewegt. Das Vorsortieren muss alle Blocker bewegen **und** dabei eine ganze sortierte Anordnung herstellen; das Umlagern bewegt nur, was beim Abruf im Weg liegt.
 
-**Literatur.** Pre-Marshalling nach Bortfeldt und Forster, Tierney u. a.; Branch and Price für das Pre-Marshalling bei van Brink und van der Zwaan (Stück 8 der Reihe, Volltext gelesen). Die hier genannten Zahlen sind eigene Messungen an Zufallsbuchten; die Literatur wurde nicht nachgebaut.
+**Literatur.** M. van Brink, R. van der Zwaan, *A branch and price procedure for the container premarshalling problem*, arXiv 1406.7107; A. Hottung, S. Tanaka, K. Tierney, *Deep Learning Assisted Heuristic Tree Search for the Container Pre-marshalling Problem*, arXiv 1709.09972 (Stand der Verfahren und Untergrenzen). Die hier genannten Zahlen sind eigene Messungen an Zufallsbuchten; die Verfahren dieser Arbeiten wurden nicht nachgebaut.
         """
     )
 

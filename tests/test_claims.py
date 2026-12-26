@@ -4,6 +4,7 @@ Alle Größen sind deterministisch (feste Seeds, Zustands- und Knotenzahlen, kei
 
 import pytest
 
+import vso_algorithm as A
 import vso_constants as C
 import vso_evaluation as ev
 
@@ -40,6 +41,12 @@ def test_solvability_jumps_at_one_stack_height_of_free_slots():
     assert [b[K(3, 3, f)]["solved"] for f in (1, 2, 3)] == [3, 23, 60] and [b[K(4, 3, f)]["solved"] for f in (1, 2, 3)] == [1, 19, 60]
     assert [b[K(3, 4, f)]["solved"] for f in (1, 2, 3, 4)] == [0, 1, 16, 60]
     assert sum(b[K(s, h, h)]["solved"] for s, h in C.SOLVE_CELLS) == 180
+
+
+def test_open_bays_in_the_larger_cells_and_the_count_of_the_demo_versus_the_literature():
+    ida = _bands()["ida"]
+    assert ida[K(5, 4, 4)]["n"] - ida[K(5, 4, 4)]["solved"] == 26          # README: „in der Zelle 5 × 4 mit 4 frei 26 von 40 offen“
+    assert A.lb1(((5, 7, 3),)) == 1                                       # README: die Demo zählt 1, die Zählung falsch liegender Container 2 (7 und 3)
 
 
 def test_the_optimum_and_the_lower_bound_numbers_the_readme_quotes():
